@@ -1778,3 +1778,75 @@ mjx-container[jax="SVG"]:not([display="true"]) {
 .worked-example mjx-container[jax="SVG"][display="true"] {
   margin: 0.35em 0;
 }
+
+
+/* === Мобильный фикс: убираем горизонтальный скролл и переполнение === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.site-header,
+.container,
+.main-content,
+.panel,
+.sticky-panel,
+.worked-example {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Прокрутка широких формул MathJax и таблиц внутри контейнера */
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+
+pre,
+table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .main-nav {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .pill-row {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .nav-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .worked-example {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
