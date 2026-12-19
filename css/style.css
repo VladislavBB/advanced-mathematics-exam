@@ -1778,3 +1778,174 @@ mjx-container[jax="SVG"]:not([display="true"]) {
 .worked-example mjx-container[jax="SVG"][display="true"] {
   margin: 0.35em 0;
 }
+
+/* === Мобильный фикс: корректная работа sticky, сетки и MathJax на iOS/Android === */
+html {
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.site-header {
+  width: 100%;
+  left: 0;
+  right: 0;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.site-header,
+.container,
+.main-content,
+.header-inner,
+.brand,
+.brand > div,
+.tab-view,
+.section-stack,
+.section-card,
+.topic-card,
+.panel,
+.sticky-panel,
+.stack-sm,
+.stack-md,
+.stack-lg,
+.worked-example,
+.formula-box,
+.formula-chip,
+.diagram-box,
+.math-scroll,
+.result-box,
+.intro-box,
+.goal-box,
+.legend-box,
+.tip-box {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Важно: 1fr в CSS Grid не даёт ужиматься широким формулам; minmax(0, 1fr) чинит переполнение */
+.cards-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.steps-list li,
+.topic-text,
+.intro-box,
+.goal-box,
+.legend-box,
+.tip-box {
+  overflow-wrap: break-word;
+}
+
+/* Прокрутка широких формул MathJax и таблиц внутри карточки, а не всей страницы */
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+
+mjx-container[jax="SVG"]:not([display="true"]) {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  vertical-align: middle;
+}
+
+.formula-box,
+.formula-chip,
+.math-scroll,
+.result-box,
+.worked-example,
+pre,
+table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* На экранах < 1024px шапка занимает 2 строки (> 72px), поэтому убираем sticky у нижней панели */
+@media (max-width: 1023px) {
+  .sticky-panel {
+    position: static;
+  }
+
+  .section-card {
+    scroll-margin-top: 148px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .main-nav {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  .seg-btn {
+    white-space: nowrap;
+  }
+
+  .pill-row {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .nav-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .section-card {
+    padding: 16px;
+  }
+
+  .topic-card {
+    padding: 12px;
+  }
+
+  .worked-example {
+    padding: 10px 12px;
+  }
+}
